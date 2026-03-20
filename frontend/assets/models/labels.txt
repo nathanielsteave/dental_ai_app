@@ -1,0 +1,4 @@
+caries
+plaque
+gum_disease
+healthy

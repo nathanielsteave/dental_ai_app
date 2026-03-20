@@ -14,14 +14,15 @@ class ScanHistoryService extends ChangeNotifier {
   Future<void> _loadScans() async {
     final box = Hive.box('scanHistory');
     _scans = [];
-    
+
     for (int i = 0; i < box.length; i++) {
-      final scan = box.getAt(i) as HealthScan;
+      // Gunakan tanda tanya untuk casting yang aman
+      final scan = box.getAt(i) as HealthScan?;
       if (scan != null) {
         _scans.add(scan);
       }
     }
-    
+
     _scans.sort((a, b) => b.scanDate.compareTo(a.scanDate));
     notifyListeners();
   }

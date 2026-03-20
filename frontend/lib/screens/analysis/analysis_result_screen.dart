@@ -1,47 +1,62 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../theme/app_theme.dart';
-import '../services/health_data_service.dart';
-import '../widgets/analysis_image.dart';
-import '../widgets/detection_results.dart';
-import '../widgets/personalized_recommendations.dart';
+import '/core/theme/app_theme.dart';
+import '/providers/health_data_provider.dart';
+import '/widgets/analysis/analysis_image.dart';
+import '/widgets/analysis/detection_results.dart';
+import '/widgets/analysis/personalized_recommendations.dart';
 
 class AnalysisResultScreen extends StatelessWidget {
   final String imagePath;
   final Map<String, dynamic> analysisResults;
 
   const AnalysisResultScreen({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.analysisResults,
-  }) : super(key: key);
+  });
+
+  double _getScore(String key) {
+    final value = analysisResults[key]?['confidence'];
+    if (value is num) {
+      return value.toDouble();
+    }
+    return 0.0;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final cariesScore = analysisResults['caries']?['confidence'] ?? 0.0;
-    final plaqueScore = analysisResults['plaque']?['confidence'] ?? 0.0;
-    final gumScore = analysisResults['gum']?['confidence'] ?? 0.0;
-    final overallScore = 100 - ((cariesScore + plaqueScore + gumScore) / 3);
+    final double cariesScore = _getScore('caries');
+    final double plaqueScore = _getScore('plaque');
+    final double gumScore = _getScore('gum');
+
+    final double overallScore =
+        100 - ((cariesScore + plaqueScore + gumScore) / 3);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Analysis Complete',
-            style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Analysis Complete',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Overall Score
+            /// Overall Score
             Container(
               width: double.infinity,
-              padding: EdgeInsets.all(32),
+              padding: const EdgeInsets.all(32),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppTheme.primaryColor, AppTheme.primaryLight],
+                gradient: const LinearGradient(
+                  colors: [
+                    AppTheme.primaryColor,
+                    AppTheme.primaryLight,
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -51,7 +66,7 @@ class AnalysisResultScreen extends StatelessWidget {
                 children: [
                   Text(
                     '${overallScore.toInt()}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 48,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -61,55 +76,64 @@ class AnalysisResultScreen extends StatelessWidget {
                     'Overall Health Score',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 32),
 
-            // Analyzed Image with Highlights
+            const SizedBox(height: 32),
+
+            /// Analyzed Image
             AnalysisImage(
               imagePath: imagePath,
               detections: analysisResults['detections'] ?? [],
             ),
-            SizedBox(height: 32),
 
-            // Detection Results
+            const SizedBox(height: 32),
+
+            /// Detection Results
             DetectionResults(
               cariesScore: cariesScore,
               plaqueScore: plaqueScore,
               gumScore: gumScore,
             ),
-            SizedBox(height: 32),
 
-            // Recommendations
+            const SizedBox(height: 32),
+
+            /// Recommendations
             PersonalizedRecommendations(
               cariesScore: cariesScore,
               plaqueScore: plaqueScore,
               gumScore: gumScore,
             ),
 
-            SizedBox(height: 24),
-            // Save & Share Button
+            const SizedBox(height: 24),
+
+            /// Save Button
             SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
-                icon: Icon(Icons.save),
-                label: Text('Save to Health History'),
+                icon: const Icon(Icons.save),
+                label: const Text('Save to Health History'),
                 onPressed: () {
-                  Provider.of<HealthDataService>(context, listen: false)
-                      .saveScan(
+                  Provider.of<HealthDataService>(
+                    context,
+                    listen: false,
+                  ).saveScan(
                     imagePath: imagePath,
                     cariesScore: cariesScore,
                     plaqueScore: plaqueScore,
                     gumScore: gumScore,
                     overallScore: overallScore,
                   );
+
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Scan saved to history!')),
+                    const SnackBar(
+                      content: Text('Scan saved to history!'),
+                    ),
                   );
                 },
               ),

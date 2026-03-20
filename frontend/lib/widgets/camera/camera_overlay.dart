@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '/core/theme/app_theme.dart';
 
 class CameraOverlay extends StatelessWidget {
+  const CameraOverlay({super.key});
+  
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
@@ -15,7 +17,7 @@ class TeethOverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.2)
+      ..color = Colors.white.withValues(alpha: 0.2)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
 
@@ -37,7 +39,7 @@ class TeethOverlayPainter extends CustomPainter {
 
     // Corner guides
     final guidePaint = Paint()
-      ..color = AppTheme.primaryColor.withOpacity(0.8)
+      ..color = AppTheme.primaryColor.withValues(alpha: 0.8)
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round;
 
@@ -57,7 +59,7 @@ class TeethOverlayPainter extends CustomPainter {
 
     // Instructions text
     final textPainter = TextPainter(
-      text: TextSpan(
+      text: const TextSpan(
         text: 'CENTER TEETH',
         style: TextStyle(
           color: Colors.white,

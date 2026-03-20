@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'dart:io';
-import 'dart:ui' as ui;
 
 class AnalysisImage extends StatelessWidget {
   final String imagePath;
   final List<Map<String, dynamic>> detections;
 
   const AnalysisImage({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.detections,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,7 @@ class AnalysisImage extends StatelessWidget {
           ),
         ),
         CustomPaint(
-          size: Size(400, 300),
+          size: const Size(400, 300),
           painter: DetectionOverlayPainter(detections),
         ),
       ],
@@ -54,7 +53,7 @@ class DetectionOverlayPainter extends CustomPainter {
       );
 
       final paint = Paint()
-        ..color = color.withOpacity(0.3)
+        ..color = color.withValues(alpha: 0.3)
         ..style = PaintingStyle.fill;
 
       final strokePaint = Paint()
@@ -69,7 +68,7 @@ class DetectionOverlayPainter extends CustomPainter {
       final textPainter = TextPainter(
         text: TextSpan(
           text: '${detection['label']}: ${(confidence * 100).toInt()}%',
-          style: TextStyle(
+          style: const TextStyle(
             color: Colors.white,
             fontSize: 14,
             fontWeight: FontWeight.bold,
@@ -83,7 +82,7 @@ class DetectionOverlayPainter extends CustomPainter {
       textPainter.layout();
       canvas.drawRect(
         Rect.fromLTWH(rect.left, rect.top - 25, textPainter.width + 12, 25),
-        Paint()..color = color.withOpacity(0.8),
+        Paint()..color = color.withValues(alpha: 0.8),
       );
       textPainter.paint(canvas, Offset(rect.left + 6, rect.top - 22));
     }

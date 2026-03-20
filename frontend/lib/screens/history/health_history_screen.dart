@@ -1,24 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
-import '../models/health_scan.dart';
-import '../services/scan_history_service.dart';
-import '../theme/app_theme.dart';
-import '../widgets/scan_card.dart';
+import '/providers/scan_history_provider.dart';
+import '/core/theme/app_theme.dart';
+import '/widgets/scan_card.dart';
 
 class HealthHistoryScreen extends StatelessWidget {
+  const HealthHistoryScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Health History', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Health History', style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: Consumer<ScanHistoryService>(
         builder: (context, historyService, child) {
           if (historyService.scans.isEmpty) {
-            return Center(
+            return const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -41,30 +40,30 @@ class HealthHistoryScreen extends StatelessWidget {
           return Column(
             children: [
               Padding(
-                padding: EdgeInsets.all(24),
+                padding: const EdgeInsets.all(24),
                 child: Row(
                   children: [
                     Text(
                       '${historyService.scans.length} Scans',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                     ),
-                    Spacer(),
+                    const Spacer(),
                     TextButton.icon(
                       onPressed: () {},
-                      icon: Icon(Icons.trending_up),
-                      label: Text('Trends'),
+                      icon: const Icon(Icons.trending_up),
+                      label: const Text('Trends'),
                     ),
                   ],
                 ),
               ),
               Expanded(
                 child: ListView.builder(
-                  padding: EdgeInsets.symmetric(horizontal: 24),
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
                   itemCount: historyService.scans.length,
                   itemBuilder: (context, index) {
                     final scan = historyService.scans[index];
                     return Padding(
-                      padding: EdgeInsets.only(bottom: 16),
+                      padding: const EdgeInsets.only(bottom: 16),
                       child: ScanCard(scan: scan),
                     );
                   },

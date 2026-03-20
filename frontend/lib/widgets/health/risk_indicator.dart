@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '/core/theme/app_theme.dart';
 
 class RiskIndicator extends StatelessWidget {
   final String riskLevel;
 
-  const RiskIndicator({Key? key, required this.riskLevel}) : super(key: key);
+  const RiskIndicator({super.key, required this.riskLevel});
 
   Color _getColor() {
     switch (riskLevel) {
@@ -22,11 +22,11 @@ class RiskIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(24),
+      padding: const EdgeInsets.all(24),
       width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [_getColor(), _getColor().withOpacity(0.5)],
+          colors: [_getColor(), _getColor().withValues(alpha: 0.5)],
         ),
         borderRadius: BorderRadius.circular(20),
       ),
@@ -37,19 +37,19 @@ class RiskIndicator extends StatelessWidget {
             color: Colors.white,
             size: 32,
           ),
-          SizedBox(width: 16),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Current Risk Level',
-                  style: TextStyle(color: Colors.white.withOpacity(0.9)),
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.9)),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
                   riskLevel,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -59,12 +59,12 @@ class RiskIndicator extends StatelessWidget {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Text(
+            child: const Text(
               'View Details',
               style: TextStyle(color: Colors.white),
             ),

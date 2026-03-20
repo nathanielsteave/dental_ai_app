@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '/core/theme/app_theme.dart';
 
 class HealthScoreCard extends StatelessWidget {
   final double score;
 
-  const HealthScoreCard({Key? key, required this.score}) : super(key: key);
+  const HealthScoreCard({super.key, required this.score});
 
   Color _getScoreColor(double score) {
     if (score >= 80) return AppTheme.successColor;
@@ -16,20 +16,20 @@ class HealthScoreCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(28),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         gradient: RadialGradient(
           colors: [
             _getScoreColor(score),
-            _getScoreColor(score).withOpacity(0.3),
+            _getScoreColor(score).withValues(alpha: 0.3),
           ],
         ),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: _getScoreColor(score).withOpacity(0.3),
+            color: _getScoreColor(score).withValues(alpha: 0.3),
             blurRadius: 20,
-            offset: Offset(0, 10),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -38,7 +38,7 @@ class HealthScoreCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              const Text(
                 'Health Score',
                 style: TextStyle(
                   fontSize: 18,
@@ -47,14 +47,14 @@ class HealthScoreCard extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   '${score.toInt()}',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -63,7 +63,7 @@ class HealthScoreCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           Stack(
             alignment: Alignment.center,
             children: [
@@ -73,15 +73,15 @@ class HealthScoreCard extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: score / 100,
                   strokeWidth: 8,
-                  backgroundColor: Colors.white.withOpacity(0.2),
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  backgroundColor: Colors.white.withValues(alpha: 0.2),
+                  valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
                 ),
               ),
               Column(
                 children: [
                   Text(
                     '${score.toInt()}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -91,7 +91,7 @@ class HealthScoreCard extends StatelessWidget {
                     'out of 100',
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                     ),
                   ),
                 ],

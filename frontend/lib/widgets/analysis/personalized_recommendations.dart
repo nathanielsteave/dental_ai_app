@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '/core/theme/app_theme.dart';
 
 class PersonalizedRecommendations extends StatelessWidget {
   final double cariesScore;
@@ -7,11 +7,11 @@ class PersonalizedRecommendations extends StatelessWidget {
   final double gumScore;
 
   const PersonalizedRecommendations({
-    Key? key,
+    super.key,
     required this.cariesScore,
     required this.plaqueScore,
     required this.gumScore,
-  }) : super(key: key);
+  });
 
   List<String> _getRecommendations() {
     List<String> recs = [];
@@ -41,7 +41,7 @@ class PersonalizedRecommendations extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        const Row(
           children: [
             Icon(Icons.lightbulb_outline, color: AppTheme.primaryColor),
             SizedBox(width: 12),
@@ -51,22 +51,22 @@ class PersonalizedRecommendations extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 20),
+        const SizedBox(height: 20),
         ...recommendations.map((rec) => Padding(
-          padding: EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: 12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: EdgeInsets.all(8),
+                padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withOpacity(0.1),
+                  color: AppTheme.primaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(Icons.check_circle, size: 20, color: AppTheme.primaryColor),
+                child: const Icon(Icons.check_circle, size: 20, color: AppTheme.primaryColor),
               ),
-              SizedBox(width: 12),
-              Expanded(child: Text(rec, style: TextStyle(height: 1.4))),
+              const SizedBox(width: 12),
+              Expanded(child: Text(rec, style: const TextStyle(height: 1.4))),
             ],
           ),
         )),

@@ -6,7 +6,7 @@ class HealthDataService extends ChangeNotifier {
   double _overallScore = 85.0;
   String _riskLevel = 'Low';
   HealthScan? _latestScan;
-  String _dailyTip = 'Floss before brushing for better results!';
+  final String _dailyTip = 'Floss before brushing for better results!';
 
   double get overallScore => _overallScore;
   String get riskLevel => _riskLevel;

@@ -1,84 +1,134 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'home_dashboard.dart';
-import '../theme/app_theme.dart';
+import '../home/home_dashboard.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
-  _OnboardingScreenState createState() => _OnboardingScreenState();
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final PageController _pageController = PageController();
+  final PageController _controller = PageController();
   int _currentPage = 0;
-  final int _totalPages = 3;
+
+  final List<Map<String, String>> _pages = [
+    {
+      "title": "Welcome to DentalAI",
+      "desc": "AI-powered dental health analysis from your phone."
+    },
+    {
+      "title": "Scan Your Teeth",
+      "desc": "Use your camera to scan and detect dental problems."
+    },
+    {
+      "title": "Track Your Health",
+      "desc": "Monitor your dental health history and improve daily habits."
+    }
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          PageView(
-            controller: _pageController,
-            onPageChanged: (index) {
-              setState(() => _currentPage = index);
-            },
-            children: [
-              _buildPage(
-                image: 'assets/animations/teeth_scan.json',
-                title: 'AI Teeth Scanner',
-                description:
-                    'Capture professional quality dental scans using just your smartphone camera.',
+      body: SafeArea(
+        child: Column(
+          children: [
+
+            /// PAGE VIEW
+            Expanded(
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: _pages.length,
+                onPageChanged: (index) {
+                  setState(() {
+                    _currentPage = index;
+                  });
+                },
+                itemBuilder: (context, index) {
+                  return _buildPage(
+                    _pages[index]["title"]!,
+                    _pages[index]["desc"]!,
+                  );
+                },
               ),
-              _buildPage(
-                image: 'assets/animations/ai_analysis.json',
-                title: 'Instant Analysis',
-                description:
-                    'Get AI-powered detection of cavities, plaque, and gum health in seconds.',
+            ),
+
+            /// INDICATOR
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                _pages.length,
+                (index) => Container(
+                  margin: const EdgeInsets.all(4),
+                  width: _currentPage == index ? 16 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: _currentPage == index
+                        ? Colors.blue
+                        : Colors.grey.withValues(alpha: 0.4),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
               ),
-              _buildPage(
-                image: 'assets/animations/health_trend.json',
-                title: 'Track Your Progress',
-                description:
-                    'Monitor your oral health trends and get personalized recommendations.',
+            ),
+
+            const SizedBox(height: 30),
+
+            /// BUTTON
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 55),
+                ),
+                onPressed: _nextPage,
+                child: Text(
+                  _currentPage == _pages.length - 1
+                      ? "Get Started"
+                      : "Next",
+                ),
               ),
-            ],
-          ),
-          _buildBottomNavigation(),
-        ],
+            ),
+
+            const SizedBox(height: 40),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildPage({
-    required String image,
-    required String title,
-    required String description,
-  }) {
+  Widget _buildPage(String title, String description) {
     return Padding(
-      padding: EdgeInsets.all(32),
+      padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Lottie.asset(image, width: 300, height: 300),
-          SizedBox(height: 40),
+
+          /// IMAGE PLACEHOLDER
+          const Icon(
+            Icons.health_and_safety,
+            size: 120,
+            color: Colors.blue,
+          ),
+
+          const SizedBox(height: 40),
+
           Text(
             title,
-            style: TextStyle(
-              fontSize: 32,
+            style: const TextStyle(
+              fontSize: 28,
               fontWeight: FontWeight.bold,
-              color: AppTheme.textPrimary,
             ),
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 24),
+
+          const SizedBox(height: 20),
+
           Text(
             description,
-            style: TextStyle(
-              fontSize: 18,
-              color: AppTheme.textSecondary,
-              height: 1.5,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.grey,
             ),
             textAlign: TextAlign.center,
           ),
@@ -87,60 +137,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildBottomNavigation() {
-    return Positioned(
-      bottom: 40,
-      left: 0,
-      right: 0,
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(_totalPages, (index) => _buildDot(index)),
-          ),
-          SizedBox(height: 32),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton(
-              onPressed: _onGetStarted,
-              child: Text(
-                _currentPage == _totalPages - 1 ? 'Get Started' : 'Next',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDot(int index) {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 4),
-      width: _currentPage == index ? 24 : 8,
-      height: 8,
-      decoration: BoxDecoration(
-        color: _currentPage == index
-            ? AppTheme.primaryColor
-            : AppTheme.primaryColor.withOpacity(0.3),
-        borderRadius: BorderRadius.circular(4),
-      ),
-    );
-  }
-
-  void _onGetStarted() async {
-    if (_currentPage == _totalPages - 1) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool('onboarding_complete', true);
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => HomeDashboard()),
+  void _nextPage() async {
+    if (_currentPage < _pages.length - 1) {
+      _controller.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.ease,
       );
     } else {
-      _pageController.nextPage(
-        duration: Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
+
+      /// guard context after async
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const HomeDashboard(),
+        ),
       );
     }
   }
